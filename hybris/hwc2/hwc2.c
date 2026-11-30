@@ -110,6 +110,15 @@ HYBRIS_IMPLEMENT_FUNCTION5(hwc2, hwc2_error_t, hwc2_compat_layer_set_visible_reg
                            hwc2_compat_layer_t*, int32_t, int32_t,
                            int32_t, int32_t);
 
+/* Newer than some system images' libhwc2_compat_layer: callers that must
+ * run on those look the symbols up there first (android_dlsym). */
+HYBRIS_IMPLEMENT_FUNCTION2(hwc2, hwc2_error_t, hwc2_compat_layer_set_z_order,
+                           hwc2_compat_layer_t*, uint32_t);
+HYBRIS_IMPLEMENT_FUNCTION4(hwc2, hwc2_error_t,
+                           hwc2_compat_display_get_changed_composition_types,
+                           hwc2_compat_display_t*, uint32_t,
+                           hwc2_compat_layer_t* const*, int32_t*);
+
 HYBRIS_IMPLEMENT_FUNCTION2(hwc2, int32_t, hwc2_compat_out_fences_get_fence,
                            hwc2_compat_out_fences_t*, hwc2_compat_layer_t*);
 HYBRIS_IMPLEMENT_VOID_FUNCTION1(hwc2, hwc2_compat_out_fences_destroy,

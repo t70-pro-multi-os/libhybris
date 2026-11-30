@@ -149,6 +149,20 @@ extern "C" {
                                               int32_t left, int32_t top,
                                               int32_t right, int32_t bottom);
 
+    /* Higher z is composited above lower z. */
+    hwc2_error_t hwc2_compat_layer_set_z_order(hwc2_compat_layer_t* layer,
+                                               uint32_t z);
+
+    /* After a validate that reported changed composition types: writes,
+     * for each of the num_layers given layers, the composition type the
+     * device chose instead of the requested one, or
+     * HWC2_COMPOSITION_INVALID where it kept the request. */
+    hwc2_error_t hwc2_compat_display_get_changed_composition_types(
+                                        hwc2_compat_display_t* display,
+                                        uint32_t num_layers,
+                                        hwc2_compat_layer_t* const* layers,
+                                        int32_t* out_types);
+
     int32_t hwc2_compat_out_fences_get_fence(hwc2_compat_out_fences_t* fences,
                                              hwc2_compat_layer_t* layer);
     void hwc2_compat_out_fences_destroy(hwc2_compat_out_fences_t* fences);

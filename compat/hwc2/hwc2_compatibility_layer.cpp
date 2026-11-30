@@ -25,6 +25,8 @@
 #include "ComposerHal.h"
 #include "hwc2_compatibility_layer.h"
 
+#include <unordered_map>
+
 using namespace android;
 
 namespace hal = android::hardware::graphics::composer::hal;
@@ -415,6 +417,32 @@ hwc2_error_t hwc2_compat_layer_set_visible_region(hwc2_compat_layer_t* layer,
 
     hal::Error error = layer->self->setVisibleRegion(android::Region(r));
     return static_cast<hwc2_error_t>(error);
+}
+
+hwc2_error_t hwc2_compat_layer_set_z_order(hwc2_compat_layer_t* layer,
+                                           uint32_t z)
+{
+    hal::Error error = layer->self->setZOrder(z);
+    return static_cast<hwc2_error_t>(error);
+}
+
+hwc2_error_t hwc2_compat_display_get_changed_composition_types(
+                                    hwc2_compat_display_t* display,
+                                    uint32_t num_layers,
+                                    hwc2_compat_layer_t* const* layers,
+                                    int32_t* out_types)
+{
+    std::unordered_map<HWC2::Layer*, hal::Composition> changed;
+    hal::Error error = display->self->getChangedCompositionTypes(&changed);
+    if (error != hal::Error::NONE)
+        return static_cast<hwc2_error_t>(error);
+
+    for (uint32_t i = 0; i < num_layers; i++) {
+        auto iter = changed.find(layers[i]->self.get());
+        out_types[i] = iter != changed.end() ?
+            static_cast<int32_t>(iter->second) : HWC2_COMPOSITION_INVALID;
+    }
+    return HWC2_ERROR_NONE;
 }
 
 int32_t hwc2_compat_out_fences_get_fence(hwc2_compat_out_fences_t* fences,
